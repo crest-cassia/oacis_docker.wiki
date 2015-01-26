@@ -1,35 +1,23 @@
 # Welcome to the oacis_docker wiki!
 
-## Usage in Linux(Ubuntu14.04)
+## Usage
 
-  - An introduction to start oacis with docker virtual environment.
+  - An introduction to start OACIS with docker virtual environment
 
   1. Install docker
 
-    - Docker [installation page](https://docs.docker.com/installation/ubuntulinux/) helps you install docker.
-
-    ```sh
-    curl -sSL https://get.docker.com/ubuntu/
-    ```
+    - [Docker installation page](https://docs.docker.com/installation/) for Ubuntu, Mac OS X, Windows, etc. helps you install docker.
 
   2. Start OACIS container
 
-    - run `bin/run_oacis_docker.sh` as following.
+    - Get the start script form [crest-cassia/oacis_docker](https://github.com/crest-cassia/oacis_docker), and run the start script. If you use boost2docker, you have to login virtual machine before you get and run the start script.
 
     ```sh
-    cd /path/to/YOUR_PROJECT_ROOT
-    /path/to/oacis_docker/bin/run_oacis_docker.sh YOUR_PROJECT 3000
+    git clone https://github.com/crest-cassia/oacis_docker ~/work/oacis_docker
+    cd /path/to/YOUR_PROJECT_ROOT_DIRECTORY
+    ~/work/oacis_docker/bin/run_oacis_docker.sh PROJECT_NAME 3000
     ```
-
-    - The above script creates following directories.
-      * ./PROJECT
-      * ./PROJECT/db
-      * ./PROJECT/Result_development
-      * ./PROJECT/work
-      * ./PROJECT/.ssh
-
-    - You can see OACIS daemons are started and bash is running in the container.
-    - When you create a new project, a pair of ssh keys is generated in .ssh directory.
+    - You can see that OACIS processes are running in the container.
 
       ```sh
       updating schema...
@@ -45,64 +33,71 @@
       oacis@86d74429c4fc:~$
       ```
 
-  3. Tips
+    - Note: When a new container is created, a pair of ssh keys is automatically generated if `/home/oaics/.ssh/id_rsa` and `/home/oacis/.ssh/id_rsa.pub` are missing.
 
-    - Run a simulation on localhost
+  3. Access the page of OACIS from your local machine
+
+    - You can see OACIS web interface via a web browser `http://localhost:3000`.
+
+## Tips
+
+  - Shared directories
+
+    - When a new project is created by running `./bin/run_oacis_docker.sh`, the following directories automatically created. `db`, `Result_development`, `work` and `.ssh` directories are shared in the container.
+      * ./PROJECT_NAME
+      * ./PROJECT_NAME/db                 (shared with /home/oacis/db for use in MongoDB)
+      * ./PROJECT_NAME/Result_development (shared with /home/oacis/oaics/public/Result_development for use to store simulation results)
+      * ./PROJECT_NAME/work               (shared with /home/oacis/work for temporary use)
+      * ./PROJECT_NAME/.ssh               (shared with /home/oacis/.ssh for use to store ssh keys and ssh configurations.)
+
+    - `Note: Any files which is not placed in the shared directories are deleted when the container is stopped. Move your necessary files in the shared directory `/home/oacis/work` before you stop the docker container`. (e.g. /home/oacis/time.txt is not in shared directories and the file is deleted when the container is stopped.)
+
+  - Coping files from local machine to the container
+
+    - `./PROJECT_NAME/work` directory in local machine and `/home/oacis/work` directory in container are shared and you can put files on shared directory to copy your files to the container.
+    - Note: You can create, move and delete any files in `./PROJECT/work` even when no container is running.
+
+  - Running a simulation in a remote host
+
+    - You can access OACIS web interface as if OACIS was running in your local machine.
+    - See also OACIS wiki [Minimum Usage](https://github.com/crest-cassia/oacis/wiki/Minimum-Usage).
+
+  - Running a simulation in the container
  
-      - Create a new Host with the following settings
+    - Prepare your executable like simulator.out in `/home/oacis/work`.
+    - Create a new Host via a web browser with the following settings.
 
-        ```sh
-        Name=localhost
-        Hostname=localhost # do not edit this line
-        Status=enabled
-        User=oacis # do not edit this line
-        Port=22 # do not edit this line
-        SSH\ key=~/.ssh/id_rsa # do not edit this line
-        Scheduler type=none # do not edit this line
-        Work base directory=~/work # do not edit this line
-        Mounted work base directory=  # do not edit this line
-        Maximum number of jobs=4
-        Polling interval=5
-        MPI procs=1
-        OMP threads=1 
-        ```
+      ```sh
+      Name=localhost
+      Hostname=localhost
+      Status=enabled
+      User=oacis
+      Port=22
+      SSH\ key=~/.ssh/id_rsa
+      Scheduler type=none
+      Work base directory=~/work/oaics__work__ # set work directory in shared directory
+      Mounted work base directory=
+      Maximum number of jobs=1 # you can change this value
+      Polling interval=60
+      MPI procs=1 # you can change this value
+      OMP threads=1  # you can change this value
+      ```
 
-      - Prepare your simulator.out in the container and create a new simulator on OACIS via web browser.
-      - Note: Your simulator.out and configure files for the simulator will be deleted when you stop the container.
+    - Create a new simulator which has {Executable_on: "localhost"} and which has {Command: `~/work/simulator.out`}.
 
-    - Copy data from/to localhost
- 
-      - `./PROJECT/work` directory is shared with local machine and container.
-      - You can find a file which is put on ./PROJECT/work in oacis/work directory.
-      - If you delete a file in oacis/work directory, the file is deleted in `./PROJECT/work` directory.
+  - Cloning existing simulator on another host
 
-    - Backup
+    - Make a backup for DB and files in another host. See [OACIS wiki Backup and Restor](https://github.com/crest-cassia/oacis/wiki/Backup-and-Restore).
+    - Run a new container for the existing project to create shared directories. Then stop the container (run `exit`.).
 
-      - Data in mongodb and oacis/public/Result_development is shared with local machine.
-      - Stop your container (type exit) and backup your project directory generated by run_oacis_docker.sh
-      - `Note: Other directories in oacis_docker container are deleted when the container is stopped. Move your files to Result_development before you stop the docker container`
-
-    - Restore
-
-      - Put `db`, `Result_development` and `.ssh` directories under your project directory.
-
-    - Clone your oacis from the other host
-
-      - Backup your database on the other host. See OACIS [wiki about backup](https://github.com/crest-cassia/oacis/wiki/Backup-and-Restore).
-      - Copy Result_development directory and database data from the other host to local host.
-
-        ```sh
-        mkdier YOUR_PROJECT
-        scp -r remotehost:oacis/public/Result_development YOUR_PROJECT/
-        scp -r remotehost:/path/to/DB_data/dump YOUR_PROJECT/Result_development/
-        ```
-
-     - Restore database
-
-        ```sh
-        /path/to/oacis_docker/bin/run_oacis_docker.sh YOUR_PROJECT 3000
-        # in the container
-        mongorestore --db oacis_development oacis/public/Result_development/dump/oacis_development
-        ```
-
-    - Note: created jobs, running jobs and submitted jobs are not cloned. Please recreate your jobs.
+    ```sh
+    cd /path/to/YOUR_PROJECT_ROOT_DIRECTORY
+    /path/to/oacis_docker/bin/run_oacis_docker.sh EXISTING_PROJECT 3000 # shared directories are created
+    # stop the container
+    ```
+    - Put the backup DB_data in `./EXISTING_PROJECT/work` and put the backup files in `./EXISTING_PROJECT/Result_development`.
+    - Run a new container for the existing project again to restore DB and files.
+    - Restore DB in the container.
+    ```sh
+    mongorestore --db oacis_development /home/oacis/work/dump/oacis_development
+    ```
