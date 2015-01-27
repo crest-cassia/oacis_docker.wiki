@@ -50,17 +50,18 @@
       * ./PROJECT_NAME/work               (shared with /home/oacis/work for temporary use)
       * ./PROJECT_NAME/.ssh               (shared with /home/oacis/.ssh for use to store ssh keys and ssh configurations.)
 
-    - `Note: Any files which is not placed in the shared directories are deleted when the container is stopped. Move your necessary files in the shared directory `/home/oacis/work` before you stop the docker container`. (e.g. /home/oacis/time.txt is not in shared directories and the file is deleted when the container is stopped.)
+    - Note: Any files which is not placed in the shared directories are deleted when the container is stopped. Move your necessary files in the shared directory `/home/oacis/work` before you stop the docker container. (e.g. /home/oacis/time.txt is not in shared directories and the file is deleted when the container is stopped.)
 
   - Coping files from local machine to the container
 
-    - `./PROJECT_NAME/work` directory in local machine and `/home/oacis/work` directory in container are shared and you can put files on shared directory to copy your files to the container.
-    - Note: You can create, move and delete any files in `./PROJECT/work` even when no container is running.
+    - `./PROJECT_NAME/work` directory in your local machine and `/home/oacis/work` directory in the container are shared and you can put files on shared directory to copy your files to the container.
+    - Note: You can create, move and delete any files in `./PROJECT_NAME/work` even when no container is running.
 
   - Running a simulation in a remote host
 
     - You can access OACIS web interface as if OACIS was running in your local machine.
-    - See also OACIS wiki [Minimum Usage](https://github.com/crest-cassia/oacis/wiki/Minimum-Usage).
+    - Wow!, there is no special settings.
+    - To learn a minimum usage of OACIS, see OACIS wiki [Minimum Usage](https://github.com/crest-cassia/oacis/wiki/Minimum-Usage).
 
   - Running a simulation in the container
  
@@ -87,39 +88,42 @@
 
   - Installing additional packages via apt 
 
-    - You can get Dockerfile template from [oacis_docker](https://github.com/crest-cassia/oacis_docker) and you can edit it to install your packages.
+    - When you need to install additional packages via apt, you can build a new docker image with your packages.
 
-    ```diff
-    - RUN apt-get update && apt-get install -y r-base gnuplot
-    + RUN apt-get update && apt-get install -y r-base gnuplot vim python-matplotlib
-    ```
+    1. You can get Dockerfile template from [oacis_docker](https://github.com/crest-cassia/oacis_docker) and you can edit it to install your packages.
 
-    - Docker image is created by running docker build command.
+      ```diff
+      - RUN apt-get update && apt-get install -y r-base gnuplot
+      + RUN apt-get update && apt-get install -y r-base gnuplot vim python-matplotlib
+      ```
 
-    ```sh
-    #docker build -t REPOSITORY[:TAG] /path/to/Dockerfile
-    docker build -t oacis:modified ./
-    ```
-    - Before star a new conainer, change OACIS image into yours in `./bin/run_oacis_docker.sh`.
+    2. Docker image is created by running docker build command.
+      ```sh
+      #docker build -t REPOSITORY[:TAG] /path/to/Dockerfile
+      docker build -t oacis:modified ./
+      ```
 
-    ```diff
-    - OACIS_IMAGE="takeshiuchitane/oacis:Development"
-    + OACIS_IMAGE="oacis:modified"
-    ```
+    3. Before star a new conainer, change OACIS image into yours in `./bin/run_oacis_docker.sh`.
+      ```diff
+      - OACIS_IMAGE="takeshiuchitane/oacis:Development"
+      + OACIS_IMAGE="oacis:modified"
+      ```
 
   - Cloning existing simulator on another host
 
-    - Make a backup for DB and files in another host. See [OACIS wiki Backup and Restor](https://github.com/crest-cassia/oacis/wiki/Backup-and-Restore).
-    - Run a new container for the existing project to create shared directories. Then stop the container (run `exit`.).
+    - Make a backup for DB and simulation result files in another host. See [OACIS wiki Backup and Restor](https://github.com/crest-cassia/oacis/wiki/Backup-and-Restore).
+    - Run a new container for the existing project to create shared directories. Then stop the container (run `exit`).
 
-    ```sh
-    cd /path/to/YOUR_PROJECT_ROOT_DIRECTORY
-    /path/to/oacis_docker/bin/run_oacis_docker.sh EXISTING_PROJECT 3000 # shared directories are created
-    # stop the container
-    ```
-    - Put the backup DB_data in `./EXISTING_PROJECT/work` and put the backup files in `./EXISTING_PROJECT/Result_development`.
+      ```sh
+      cd /path/to/YOUR_PROJECT_ROOT_DIRECTORY
+      /path/to/oacis_docker/bin/run_oacis_docker.sh EXISTING_PROJECT 3000 # shared directories are created
+      # stop the container via running exit
+      ```
+
+    - Put the backup DB_data in `./EXISTING_PROJECT/work` and put the backup simulation result files in `./EXISTING_PROJECT/Result_development`.
     - Run a new container for the existing project again to restore DB and files.
-    - Restore DB in the container.
-    ```sh
-    mongorestore --db oacis_development /home/oacis/work/dump/oacis_development
-    ```
+    - Restore DB in the container by running the following command.
+
+      ```sh
+      mongorestore --db oacis_development /home/oacis/work/dump/oacis_development
+      ```
