@@ -85,6 +85,28 @@
 
     - Create a new simulator which has {Executable_on: "localhost"} and which has {Command: `~/work/simulator.out`}.
 
+  - Installing additional packages via apt 
+
+    - You can get Dockerfile template from [oacis_docker](https://github.com/crest-cassia/oacis_docker) and you can edit it to install your packages.
+
+    ```diff
+    - RUN apt-get update && apt-get install -y r-base gnuplot
+    + RUN apt-get update && apt-get install -y r-base gnuplot vim python-matplotlib
+    ```
+
+    - Docker image is created by running docker build command.
+
+    ```sh
+    #docker build -t REPOSITORY[:TAG] /path/to/Dockerfile
+    docker build -t oacis:modified ./
+    ```
+    - Before star a new conainer, change OACIS image into yours in `./bin/run_oacis_docker.sh`.
+
+    ```diff
+    - OACIS_IMAGE="takeshiuchitane/oacis:Development"
+    + OACIS_IMAGE="oacis:modified"
+    ```
+
   - Cloning existing simulator on another host
 
     - Make a backup for DB and files in another host. See [OACIS wiki Backup and Restor](https://github.com/crest-cassia/oacis/wiki/Backup-and-Restore).
