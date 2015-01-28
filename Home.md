@@ -41,9 +41,23 @@
 
 ## Tips
 
-  - Shared directories
+  - Securing OAICS docker and securing docker
 
-    - When a new project is created by running `./bin/run_oacis_docker.sh`, the following directories automatically created. `db`, `Result_development`, `work` and `.ssh` directories are shared in the container.
+    - In considering securing OACIS docker, there is a serious risk that OACIS docker is taken over via OACIS web browser interface. If OACIS docker is taken over by a person with harmful intent, the person can run any command in the container as if the person was `oacis` user. However this risk is in running OACIS on your local machine too. [OACIS wiki installation](https://github.com/crest-cassia/oacis/wiki/Installation) refers the risk and setting up firewall for your local machine is recommended. (Note: `oacis` user in the container can not run commands in your local machine but can run commands in the container. Therefore, OACIS docker may keep your local machine secure.)
+
+    - In considering securing docker, there are three major areas to consider when reviewing [Docker security](https://docs.docker.com/articles/security/):
+
+      * the intrinsic security of containers, as implemented by kernel namespaces and cgroups;
+      * the attack surface of the Docker daemon itself;
+      * the "hardening" security features of the kernel and how they interact with containers.
+
+      In each area, docker committee is going to discuss and develop countermeasures. However it still is a bit useful to discuss securing docker. 
+
+      - If you are not administrator of your machine, you should not use docker. Docker daemon is started by `root` in docker version 1.3. It means that every docker users are administrator of the system, and no administrator users can not run docker command in default settings. However it is possible to allow general users to run docker command though general users usually can not set up their security by them selves. Therefore, it is not recommended to allow general users to run OACIS docker.
+
+  - Shared directories between your local machine and OACIS container
+
+    - When a new project is created by running `./bin/run_oacis_docker.sh`, the following directories automatically created. `db`, `Result_development`, `work` and `.ssh` are shared directories between your local machine and the container. `db` is mounted on `/home/oacis/db` in the container and it contains MongoDB data file. `Result_development` is mounted on `/home/acis/oaics/public/Result_development` in the container and it contains simulation results. `work` is mounted on `/home/oacis/work` in the container and it contains your files like data files, configuration files, scripts. You can refer your files in the container. `.ssh` is mounted on `/home/oacis/.ssh` and it contains ssh keys and ssh configuration files like `id_rsa`, `id_rsa.pub` and `ssh_config`.
       * ./PROJECT_NAME
       * ./PROJECT_NAME/db                 (shared with /home/oacis/db for use in MongoDB)
       * ./PROJECT_NAME/Result_development (shared with /home/oacis/oaics/public/Result_development for use to store simulation results)
@@ -52,7 +66,7 @@
 
     - Note: Any files which is not placed in the shared directories are deleted when the container is stopped. Move your necessary files in the shared directory `/home/oacis/work` before you stop the docker container. (e.g. /home/oacis/time.txt is not in shared directories and the file is deleted when the container is stopped.)
 
-  - Coping files from local machine to the container
+  - Copying files from local machine to the container
 
     - `./PROJECT_NAME/work` directory in your local machine and `/home/oacis/work` directory in the container are shared and you can put files on shared directory to copy your files to the container.
     - Note: You can create, move and delete any files in `./PROJECT_NAME/work` even when no container is running.
