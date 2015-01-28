@@ -100,15 +100,33 @@
 
     - Create a new simulator which has {Executable_on: "localhost"} and which has {Command: `~/work/simulator.out`}.
 
-  - Installing additional packages via apt 
+  - Installing additional packages via apt
 
-    - When you need to install additional packages via apt, you can build a new docker image with your packages.
+    - You can login your container by running `docker exec` command. And then you can install pagages bia apt like the following line.
+
+      ```sh
+      #run docker exec in your machine
+      docker exec OACIS-Sample_Simulator -it /bin/bash
+
+      #login as root in the container
+      apt-get update; apt-get install -y vim python-matplotlib; apt-get clean
+      exit
+      ```
+
+      - Note: Installed packages are deleted when the container is stopped.
+
+    - You can build a new docker image with your packages.
 
     1. You can get Dockerfile template from [oacis_docker](https://github.com/crest-cassia/oacis_docker) and you can edit it to install your packages.
 
       ```diff
+      USER root
+      #Setting up packages for analyzers
+      #You can add any packages.
       - RUN apt-get update && apt-get install -y r-base gnuplot
       + RUN apt-get update && apt-get install -y r-base gnuplot vim python-matplotlib
+      #Clean up
+      RUN apt-get clean
       ```
 
     2. Docker image is created by running docker build command.
@@ -117,7 +135,7 @@
       docker build -t oacis:modified ./
       ```
 
-    3. Before star a new conainer, change OACIS image into yours in `./bin/run_oacis_docker.sh`.
+    3. Before starting a new conainer, change OACIS image to your image in `./bin/run_oacis_docker.sh`.
       ```diff
       - OACIS_IMAGE="takeshiuchitane/oacis:Development"
       + OACIS_IMAGE="oacis:modified"
