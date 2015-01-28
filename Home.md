@@ -10,7 +10,7 @@
 
   2. Start OACIS container
 
-    - Get the start script form [crest-cassia/oacis_docker](https://github.com/crest-cassia/oacis_docker), and run the start script. If you use boost2docker, you have to login virtual machine before you get and run the start script.
+    - Get the start script form [crest-cassia/oacis_docker](https://github.com/crest-cassia/oacis_docker), and run the start script. If you use boot2docker, you have to login virtual machine before you get and run the start script.
 
     ```sh
     git clone https://github.com/crest-cassia/oacis_docker ~/work/oacis_docker
