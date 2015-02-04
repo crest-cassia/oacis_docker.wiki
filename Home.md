@@ -1,5 +1,7 @@
 # Welcome to the oacis_docker wiki!
 
+[Go to Japanese wiki]([[ホーム]])
+
 ## Introduction
 
 - [OACIS](https://github.com/crest-cassia/oacis) is a useful job management software for large scale simulations. However, the installability of OACIS is not good for the researchers who use Microsoft Windows OS or who are unfamiliar with Linux OS or Mac OS.
