@@ -1,6 +1,6 @@
 # Welcome to the oacis_docker wiki!
 
-[Go to Japanese wiki](../Wiki/ホーム)
+[Go to Japanese wiki](../wiki/ホーム)
 
 ## Introduction
 
