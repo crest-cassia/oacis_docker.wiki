@@ -4,11 +4,11 @@
 
 ## Introduction
 
-- [OACIS](https://github.com/crest-cassia/oacis) is a useful job management software for large scale simulations. However, the installability of OACIS is not good for the researchers who use Microsoft Windows OS or who are unfamiliar with Linux OS or Mac OS.
+[OACIS](https://github.com/crest-cassia/oacis) is a useful job management software for large scale simulations. However, the installability of OACIS is not good for the researchers who use Microsoft Windows OS or who are unfamiliar with Linux OS. oacis_docker is developed to improve the installability of OACIS.
 
-### Motivation
+### What for?
 
-- Running OACIS in virtual environment is a solution to improve the installability. In considering that OACIS processes are running in virtual environment, we can get advantages like the followings.
+In order that researchers get easier to start OACIS, running OAICS on virtual machine is a recommended solution in OACIS wiki [Quick Installation using a virtual machine](https://github.com/crest-cassia/oacis/wiki/Installation#quick-installation-using-a-virtual-machine). But, before running OACIS in a virtual environment, the user has to find a time to set up the virtual environment. Moreover, it becomes that much difficult to update the version of OACIS or to make a backup of OACIS data.
 
   1. If users can get virtual machine images in which OACIS has already been installed, users can run OACIS without installing prerequisites of OACIS installation. (e.g. installing MongoDB, ruby and bundler)
   2. Windows users can run OACIS in their personal computers.
