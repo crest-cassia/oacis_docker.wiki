@@ -57,10 +57,6 @@ Several tasks to keep running your OACIS in virtual environment are not necessar
 
     Linux user and Mac user can see OACIS top page in `localhost:3000`. Windows users can see OACIS top page in `192.168.59.103:3000`. (Note: Windows users can know the ip address of the host in which OACIS is running, via `boot2docker ip` command.)
 
-  3. Access the page of OACIS from your local machine
-
-    - You can see OACIS web interface via a web browser `http://localhost:3000`.
-
 ## Tips
 
 - [[Tips]]
