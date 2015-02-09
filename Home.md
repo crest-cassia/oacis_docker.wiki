@@ -30,7 +30,7 @@ Several tasks to keep running your OACIS in virtual environment are not necessar
 
     [Docker installation page](https://docs.docker.com/installation/) for Ubuntu, Mac OS X, Windows, etc. helps you install docker.
 
-  2. Ruun start script
+  2. Run start script
 
     Get the start script form [crest-cassia/oacis_docker](https://github.com/crest-cassia/oacis_docker), and run the start script. If you use boot2docker, you have to login virtual machine before you get and run the start script.
 
