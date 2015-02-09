@@ -6,7 +6,7 @@
 
 [OACIS](https://github.com/crest-cassia/oacis) is a useful job management software for large scale simulations. However, the installability of OACIS is not good for the researchers who use Microsoft Windows OS or who are unfamiliar with Linux OS. oacis_docker is developed to improve the installability of OACIS.
 
-### Advantages to use oacis_docker
+### Advantages in using oacis_docker
 
 Linux users can easily install docker package via apt command or yum command. Microsoft Windows users and Mac OS users can easily install docker via [boot2docker](http://boot2docker.io/). oacis_docker has start scripts in `./bin` directory and the scripts include docker command lines to start OACIS. Thus, after installing dokcer, user can start using OACIS only by running the start scripts.
 
