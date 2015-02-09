@@ -6,26 +6,23 @@
 
 [OACIS](https://github.com/crest-cassia/oacis) is a useful job management software for large scale simulations. However, the installability of OACIS is not good for the researchers who use Microsoft Windows OS or who are unfamiliar with Linux OS. oacis_docker is developed to improve the installability of OACIS.
 
-### What for?
+### Advantages to use oacis_docker
 
-In order that researchers get easier to start OACIS, running OAICS on virtual machine is a recommended solution in OACIS wiki [Quick Installation using a virtual machine](https://github.com/crest-cassia/oacis/wiki/Installation#quick-installation-using-a-virtual-machine). But, before running OACIS in a virtual environment, the user has to find a time to set up the virtual environment. Moreover, it becomes that much difficult to update the version of OACIS or to make a backup of OACIS data.
+Linux users can easily install docker package via apt command or yum command. Microsoft Windows users and Mac OS users can easily install docker via [boot2docker](http://boot2docker.io/). oacis_docker has start scripts in `./bin` directory and the scripts include docker command lines to start OACIS. Thus, after installing dokcer, user can start using OACIS only by running the start scripts.
 
-  1. If users can get virtual machine images in which OACIS has already been installed, users can run OACIS without installing prerequisites of OACIS installation. (e.g. installing MongoDB, ruby and bundler)
-  2. Windows users can run OACIS in their personal computers.
+Several tasks to keep running your OACIS in virtual environment are not necessary. For example, the version update task is not necessary. When you want to update OACIS version, you logout from the virtual machine, and then you re-login by running start scripts. (The start scripts automatically check and get the latest OACIS image.) For another example, moving files between host machine and virtual machine is not necessary. Because, OACIS data (database data, simulation results) is automatically shared with the host file system.
 
-- Because of the above advantages, [Quick Installation using a virtual machine](https://github.com/crest-cassia/oacis/wiki/Installation#quick-installation-using-a-virtual-machine) is introduced in OACIS wiki.
+  - Easy installation
 
-### Advantages to use docker
+    1. In, Linux, Microsoft Windows and Mac, it is enable to install docker
+    2. The start script creates shared directories between host file system and virtual machine file system
+    3. Network configuration is automatically established
+    4. The start script automatically get the OACIS image
 
-- When we run OACIS processes in virtual environment, we should discuss disadvantages like the followings.
+  - Easy management
 
-  1. Installing virtual machine player is required.
-  2. Tasks to share files between guest and host OSs occur.
-  3. Tasks to share networks between guest and host OSs occur.
-  4. Size of the OACIS image file is large (about 5 GB).
-  5. OACIS version update is required many times, if several virtual machines are running.
-
-- Docker ()
+    1. The start script automatically check and get the  latest OACIS image
+    2. The start script make a back of OACIS data in the shared directories
 
 ## Usage
 
