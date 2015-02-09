@@ -26,7 +26,40 @@ Several tasks to keep running your OACIS in virtual environment are not necessar
 
 ## Usage
 
-- [[Usage]]
+  1. Install docker
+
+    [Docker installation page](https://docs.docker.com/installation/) for Ubuntu, Mac OS X, Windows, etc. helps you install docker.
+
+  2. Ruun start script
+
+    Get the start script form [crest-cassia/oacis_docker](https://github.com/crest-cassia/oacis_docker), and run the start script. If you use boot2docker, you have to login virtual machine before you get and run the start script.
+
+    ```sh
+    git clone https://github.com/crest-cassia/oacis_docker ~/work/oacis_docker
+    cd /path/to/YOUR_PROJECT_ROOT_DIRECTORY
+    ~/work/oacis_docker/bin/run_oacis_docker.sh PROJECT_NAME 3000
+    ```
+    You can see that OACIS processes are running in the container, and then you can access OACIS via a web browser.
+
+      ```sh
+      updating schema...
+      Progress ============================================================ 100% (0/0)
+      Progress ============================================================ 100% (0/0)
+      Progress ============================================================ 100% (0/0)
+      bundle exec rails s -d
+      => Booting Thin
+      => Rails 3.2.17 application starting in development on http://0.0.0.0:3000
+      JobWorker started.
+      AnalyzerWorker started.
+      ServiceWorker started.
+      oacis@86d74429c4fc:~$
+      ```
+
+    Linux user and Mac user can see OACIS top page in `localhost:3000`. Windows users can see OACIS top page in `192.168.59.103:3000`. (Note: Windows users can know the ip address of the host in which OACIS is running, via `boot2docker ip` command.)
+
+  3. Access the page of OACIS from your local machine
+
+    - You can see OACIS web interface via a web browser `http://localhost:3000`.
 
 ## Tips
 
