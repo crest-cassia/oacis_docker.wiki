@@ -10,16 +10,28 @@
 
 Several tasks to keep running your OACIS in virtual environment are required. Moreover it is not easy to update OACIS version and it is also not easy to make a backup of your simulation data in your virtual machines.
 
+  - Difficulties to set up virtual environment
+
+    1. Installing virtual machine pakyer
+    2. Setting up file sharing between host and guest
+    3. Setting up networking between host and guest
+    4. Getting large size virtual machine image file
+
+  - Difficulties to manage OACIS in virtual environment
+
+    1. Updating OACIS is required even if OACIS is running in virtual environment
+    2. It is difficult to make a backup of OACIS which is running in virtual machine
+
 ### Advantages in using oacis_docker
 
   - Easy start
 
     1. Installing docker is easy in Linux, Microsoft Windows and Mac
-    2. To start OACIS, you just run the start script in oacis_docker
+    2. To start OACIS, you just run the start script on host machine
 
   - Easy management
 
-    1. No OACIS updating: The start script automatically check and get the latest OACIS image
+    1. No requirement of OACIS updating: The start script automatically check and get the latest OACIS image
     2. Automatic making backup: The start script make a back of simulation data
 
 ## Usage
