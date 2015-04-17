@@ -1,13 +1,15 @@
 ## Tips
 
-- [Securing oacis_docker and securing docker](#Securing oacis_docker and securing docker)
-- [Running your simulation jobs in a remote host](#Running your simulation jobs in a remote host)
-- [Running your simulation jobs in the container](#Running your simulation jobs in the container)
-- [Automatic making a backup (Shared directories)](#Automatic making a backup (Shared directories))
-- [Building a new docker image with your packages](#Building a new docker image with your packages)
-- [Cloning existing simulators on your host to oacis_docker](#Cloning existing simulators on your host to oacis_docker)
+- [Securing oacis_docker and securing docker](#secure)
+- [Running your simulation jobs in a remote host](#run_remote_jobs)
+- [Running your simulation jobs in the container](#run_local_jobs)
+- [Automatic making a backup (Shared directories)](#shared_dir)
+- [Moving files between host machine and the container](#copy_file)
+- [Installing additional packages on oacis_docker](#install_package)
+- [Building a new docker image with your packages](#build_docker_image)
+- [Cloning existing simulators on your host to oacis_docker](#clone_project)
 
-### Securing oacis_docker and securing docker
+### <a name="secure"> Securing oacis_docker and securing docker
 
 - In considering securing oacis_docker, there is a serious risk that oacis_docker is taken over via OACIS web browser interface. If OACIS docker is taken over by a person with harmful intent, the person can run any command in the virtual environment (called container). However this risk is in running OACIS on your local machine too. [OACIS wiki installation](https://github.com/crest-cassia/oacis/wiki/Installation) refers the risk and setting up firewall for your local machine is recommended. (Note: The user with harmful intent in the container can not run any commands in your host machine but can use your machine resources. Therefore, OACIS docker may keep your host machine secure in a certain sense.)
 
@@ -21,13 +23,13 @@
 
 - If you are not administrator of your host machine, you should not use oacis_docker. Docker daemon is started by `root` user. It means that every docker users are administrators of the system. Thus no administrator user should not run docker command even if it is possible to allow general users to run docker command. Therefore, it is not recommended to allow general users to run oacis_docker.
 
-### Running your simulation jobs in a remote host
+### <a name="run_remote_jobs"> Running your simulation jobs in a remote host
 
 - You can access OACIS web interface as if OACIS was running in your local machine.
 - Wow!, there is no special settings.
 - To learn a minimum usage of OACIS, see OACIS wiki [Minimum Usage](https://github.com/crest-cassia/oacis/wiki/Minimum-Usage).
 
-### Running your simulation jobs in the container
+### <a name="run_local_jobs"> Running your simulation jobs in the container
  
 1. (ON CONTAINER) Prepare your executables like simulator.out in `/home/oacis/work`.
 2. (VIA WEB BROWSER) Create a new Host with the following settings.
@@ -51,7 +53,7 @@
 3. (VIA WEB BROWSER) Create a new simulator which has {Executable_on: "localhost"} and which has {Command: `~/work/simulator.out`}.
 4. (VIA WEB BROWSER) You can create parameter_sets and runs.
 
-### Automatic making a backup (Shared directories)
+### <a name="shared_dir"> Automatic making a backup (Shared directories)
 
 - When a new project is created by running start script `run_oacis_docker.sh`, the directories named `db`, `Result_development`, `work` and `.ssh` are automatically created. These directories are called shared directories in which files are shared between your host machine and the container. `db` is mounted on `/home/oacis/db` in the container and it contains MongoDB data file. `Result_development` is mounted on `/home/acis/oaics/public/Result_development` in the container and it contains simulation results. `work` is mounted on `/home/oacis/work` in the container and you can put any files like data files, configuration files, scripts and so on. You can refer your files both in host machine and in the container at anytime. `.ssh` is mounted on `/home/oacis/.ssh` and it contains ssh keys and ssh configuration files like `id_rsa`, `id_rsa.pub` and `ssh_config`.
 
@@ -64,12 +66,12 @@
 
 - Note: Any files which is not placed in the shared directories are deleted when the container is stopped. Move your files in the shared directory `/home/oacis/work` before you stop the docker container. (e.g. /home/oacis/time.txt is placed in home directory in the container and the file is not placed in shared directories. Thus, the file is deleted when the container is stopped.)
 
-### Moving files between host machine and the container
+### <a name="copy_file"> Moving files between host machine and the container
 
 - `./YOUR_PROJECT/work` directory in host machine and `/home/oacis/work` directory in the container are shared and you can copy, move and delete files on the shared directory at anytime.
 - Note: You can create, move and delete any files in `./PROJECT_NAME/work` even when OAICS is not running.
 
-### Installing additional packages on oacis_docker
+### <a name="install_package"> Installing additional packages on oacis_docker
 
 - Ubuntu linux image is the base image of oacis_docker. Thus, you can install packages via apt command.
 1. You can login your container by running `docker exec` command and you can install pakages like the following lines.
@@ -87,7 +89,7 @@
 
   - Note: Installed packages are deleted when the container is stopped.
 
-### Building a new docker image with your packages
+### <a name="build_docker_image"> Building a new docker image with your packages
 
 - You can get Dockerfile template from [oacis_docker](https://github.com/crest-cassia/oacis_docker) and you can edit it to install your packages.
 
@@ -116,7 +118,7 @@
 
 - Note: Installed packages in docker file are not deleted when the container is stopped.
 
-### Cloning existing simulators on your host to oacis_docker
+### <a name="clone_project"> Cloning existing simulators on your host to oacis_docker
 
 1. (ON HOST) Make a backup for DB and simulation result files. See [OACIS wiki Backup and Restor](https://github.com/crest-cassia/oacis/wiki/Backup-and-Restore).
 2. (ON HOST) Run a new container for the existing project.
