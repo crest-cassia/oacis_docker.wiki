@@ -34,7 +34,7 @@ Several tasks to keep running your OACIS in virtual environment are required. Mo
     1. No requirement of OACIS updating: The start script automatically check and get the latest OACIS image
     2. Automatic making backup: The start script make a back of simulation data
 
-## Usage
+## Quick start
 
   1. Install docker
 
