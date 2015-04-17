@@ -74,4 +74,4 @@ Several tasks to keep running your OACIS in virtual environment are required. Mo
 
 ## Tips
 
-- [[Tips]]
+- [[Tips]] includes usage of oacis_docker in more detail.
