@@ -10,15 +10,14 @@
 
 ### <a name="shared_dir"> File access between host and container(Shared directories)
 
-- When a new project is created by running start script `./bin/start.sh`, the directories named `Result_development` and `work` are automatically created. These directories are called shared directories. The files in shared directories are shared between your host machine and the container. `Result_development` is mounted on `/home/acis/oaics/public/Result_development` in the container and it contains simulation results. `work` is mounted on `/home/oacis/work` in the container and you can put and get any files between host machine and container.
+- When a new project is created by running the start script `./bin/start.sh`, the directories named `Result_development` and `work` are automatically created. These directories are called shared directories. The files in shared directories are shared between your host machine and the container. `Result_development` is mounted on `/home/oacis/oaics/public/Result_development` in the container and it contains simulation results. `work` is mounted on `/home/oacis/work` in the container and you can put and get any files between host machine and container.
 
   - Shared directories for PROJECT_NAME
     * ./PROJECT_NAME
-    * ./PROJECT_NAME/Result_development (shared with /home/oacis/oaics/public/Result_development for use to store simulation results)
+    * ./PROJECT_NAME/Result_development (shared with /home/oacis/oaics/public/Result_development)
     * ./PROJECT_NAME/work               (shared with /home/oacis/work for temporary use)
 
-- Note: Any files which is not placed in the shared directories on the container are deleted when the container is stopped. Move your files in the shared directory `/home/oacis/work` before you stop the docker container. (e.g. a file placed in home directory on the container `/home/oacis/time.txt` is deleted when the container is stopped.)
-
+- Note: Any files which are not placed in the shared directories on the container are deleted when the container is stopped. Move your files in the shared directory `/home/oacis/work` before you exit the container. (e.g. a file placed in home directory on the container `/home/oacis/time.txt` is deleted when the container is stopped.)
 
 ### <a name="run_remote_jobs"> Running your simulation jobs in a remote host
 
@@ -50,13 +49,12 @@
 3. (VIA WEB BROWSER) Create a new simulator which has {Executable_on: "localhost"} and which has {Command: `~/work/simulator.out`}.
 4. (VIA WEB BROWSER) You can create parameter_sets and runs.
 
-
 ### <a name="backup_db_data"> Backup and restore MongoDB data container
 
-- OACIS accesses MongoDB running on another container. The data of MongoDB is stored on a container named `OACIS-PROJECT_NAME-MONGODB-DATA`. If you want to make a backup of the data of MongoDB, you can get a backup by running `./bin/backup_db.sh` command. Since the backup file is created via `mongodump` command, you can restore the data on MongoDB running at any machine.
+- OACIS accesses MongoDB running on another container. The data of MongoDB is stored on a container named `OACIS-PROJECT_NAME-MONGODB-DATA`. If you want to make a backup of the data of MongoDB, you can make a backup by running `./bin/backup_db.sh` command. Since the backup file is created via `mongodump` command, you can restore the data on MongoDB running at any machine.
 
     ```sh
-    cd /path/to/workdir_on_your_host_machine
+    cd /path/to/workdir
     /path/to/oacis_docker/bin/backup_db.sh PROJECT_NAME
     #ls -l ./PROJECT_NAME/db/dump
     ```
@@ -70,7 +68,7 @@
 
 ### <a name="backup_ssh_data"> Backup and restore SSH data container
 
-- OACIS needs to read ssh config files with correct file permissions. Therefore the ssh config files are stored on a container named `OACIS-PROJECT_NAME-DATA`. If you want to make a backup of the ssh config files, you can get a backup by running `./bin/backup_ssh.sh` command. (Because making a backup of ssh config files is required for few users, backup scrips for ssh config files will be removed in the future.)
+- OACIS needs to read ssh config files with correct file permission. Therefore the ssh config files are stored on a container named `OACIS-PROJECT_NAME-DATA`. If you want to make a backup of the ssh config files, you can get a backup by running `./bin/backup_ssh.sh` command. (Because making a backup of ssh config files is required by few users, the backup scrips `./bin/backup_ssh.sh` will be removed in the future.)
 
     ```sh
     cd /path/to/workdir_on_your_host_machine
@@ -91,13 +89,11 @@
 1. You can login your container by running `docker exec` command and you can install pakages like the following lines.
 
   ```sh
-  #run docker exec in host machine to login as root user in the container
-  docker exec YOUR_PROJECT -it /bin/bash
+  #login as root user in the container
+  docker exec OACIS-PROJECT_NAME -it /bin/bash
 
   #in the container, you can install any packages
   apt-get update; apt-get install -y vim python-matplotlib; apt-get clean
-
-  #logoff
   exit
   ```
 
@@ -136,13 +132,14 @@ y add - ; apt-get update && apt-get install -y r-base gnuplot vim python-matplot
 2. Create a new docker image by running `docker build` command.
 
     ```sh
-    #docker build -t REPOSITORY[:TAG] /path/to/Dockerfile
+    #docker build -t IMAGE_NAME[:TAG] /path/to/Dockerfile
     docker build -t oacis:modified ./
     ```
 
-3. When starting a new conainer, set an environment variable `OACIS_IMAGE` to your image name.
+3. When starting a new container, set an environment variable `OACIS_IMAGE` to your IMAGE_NAME.
 
     ```sh
+    cd /path/to/workdir
     OACIS_IMAGE=oacis:modified /path/to/oacis_docker/bin/start.sh PROJECT_NAME
     ```
 
