@@ -4,7 +4,7 @@
 
 ## Introduction
 
-[OACIS](https://github.com/crest-cassia/oacis) is a useful software to manage a lot of simulation jobs. However, the installability of OACIS is not good for the researchers who use Microsoft Windows OS or who are unfamiliar with Linux OS. oacis_docker is developed to improve the installability of OACIS.
+[OACIS](https://github.com/crest-cassia/oacis) is an useful software to manage a lot of simulation jobs. However, the installability of OACIS may not be good for the researchers who use Microsoft Windows OS or who are unfamiliar with Linux OS. oacis_docker is developed to help such researchers start using OACIS.
 
 ## Quick start
 
@@ -12,9 +12,9 @@
 
     [Docker installation page](https://docs.docker.com/installation/) for Linux, Mac OS X, Windows, etc. helps you install docker.
 
-  2. Run start script
+  2. Get and run a start script
 
-    Get the start script form [crest-cassia/oacis_docker](https://github.com/crest-cassia/oacis_docker), and run the start script. If you use boot2docker, you have to login virtual machine before you get and run the start script.
+    Get a start script form [crest-cassia/oacis_docker](https://github.com/crest-cassia/oacis_docker), and run the start script. If you are Microsoft Windows users, before you get and run the start script, you have to start `Docker Quickstart Terminal` and make sure that `git --version` command and `docker info` command are available.
 
     ```sh
     git clone https://github.com/crest-cassia/oacis_docker ~/work/oacis_docker
@@ -40,9 +40,11 @@
       ```
   3. You can access OACIS via a web browser
 
-    - Linux users can see OACIS top page in `localhost:3000`
-    - Mac OS users and Microsoft Windows users can see OACIS top page in `192.168.59.103:3000`. Users can get the ip address of container in which OACIS is running, via `boot2docker ip` command.
+    - Linux users can access OACIS web page at `localhost:3000`.
+    - Mac OS users and Microsoft Windows users can access OACIS web page at `192.168.99.100:3000` instead of `localhost:3000`.
+        - Accentual ip address is shown in `Docker Quickstart Terminal` for Microsoft Windows users.
+        ![docker_tool_ip](https://github.com/crest-cassia/oacis_docker/wiki/images/docker_tool_ip.png)
 
 ## Tips
 
-- [[Tips]] includes usage of oacis_docker in more detail.
+- [[Tips]] includes usages of oacis_docker in more detail.
