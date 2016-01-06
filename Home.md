@@ -7,6 +7,7 @@
 - [SSH key](#ssh_key)
 - [Job submission](#run_jobs)
 - [Install additional packages](#install_package)
+- [Tutorial](#tutorial)
 
 ## <a name="introduction"> Introduction
 
@@ -79,3 +80,16 @@
         docker exec -it oacis bash
         apt-get update && apt-get install -y gnuplot && apt-get clean
         ```
+
+## <a name="tutorial"> Tutorial
+
+- An example of simulator is easily set up when a new oacis container runs with environment variables
+
+    ```sh
+    docker run --name oacis_tutorial -p 3000:3000 -dt -e OACIS_TUTORIAL=oacis_tutorial_NS oacis/oacis
+    ```
+
+- Access to localhost:3000
+
+    ![docket_tool_ip](https://github.com/crest-cassia/oacis_docker/wiki/images/tutorial_toppage.png)
+    ![docket_tool_ip](https://github.com/crest-cassia/oacis_docker/wiki/images/tutorial_result.png)
