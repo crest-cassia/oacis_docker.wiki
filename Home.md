@@ -4,7 +4,7 @@
 
 ## Index
 - [Introduction](#introduction)
-- [Ssh key](#ssh_key)
+- [SSH key](#ssh_key)
 - [Job submission](#run_jobs)
 - [Install additional packages](#install_package)
 
