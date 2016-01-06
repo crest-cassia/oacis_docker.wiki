@@ -2,49 +2,76 @@
 
 [Go to Japanese wiki](../wiki/ホーム)
 
-## Introduction
+## Index
+- [Introduction](#introduction)
+- [Ssh key](#ssh_key)
+- [Job submittion](#run_jobs)
+- [Install additional packages](#install_package)
 
-[OACIS](https://github.com/crest-cassia/oacis) is an useful software to manage a lot of simulation jobs. However, the installability of OACIS may not be good for the researchers who use Microsoft Windows OS or who are unfamiliar with Linux OS. oacis_docker is developed to help such researchers start using OACIS.
+## <a name="introduction"> Introduction
 
-## Quick start
+[OACIS](https://github.com/crest-cassia/oacis) is an useful software to manage a lot of simulation jobs. However, the installability of OACIS may not be good for the researchers who use Microsoft Windows OS or who are unfamiliar with Linux OS. oacis_docker is developed to help such researchers easily start using OACIS.
 
-  1. Install docker
+## <a name="ssh_key"> SSH Key
 
-    [Docker installation page](https://docs.docker.com/installation/) for Linux, Mac OS X, Windows, etc. helps you install docker.
+- OACIS requires a ssh private key. Two ways to put the ssh key on a container are shown in the following.
+    1. Copy existing private ssh key to the container
+        - Copy the ssh key via `docker cp` command, and then change the file permission after login the container via `docker exec` command.
+            ```sh
+            docker cp ~/.ssh/id_rsa oacis:/home/oacis/.ssh/id_rsa_remote
+            docker exec -it oacis bash
+            chmod 600 /home/oacis/.ssh/id_rsa_remote
+            chown oacis:oacis /home/oacis/.ssh/id_rsa_remote
+            ```
 
-  2. Get and run a start script
+    1. Get public ssh key from the container
+        - Get the ssh key via `docker cp` command.
+            ```sh
+            docker cp oaics:/home/oacis/.ssh/id_rsa.pub .
+            #You can find id_rsa.pub
+            ```
+        - Resigtragin the id_rsa.pub to a remote host.
 
-    Get a start script form [crest-cassia/oacis_docker](https://github.com/crest-cassia/oacis_docker), and run the start script. If you are Microsoft Windows users, before you get and run the start script, you have to start `Docker Quickstart Terminal` and make sure that `git --version` command and `docker info` command are available.
+## <a name="run_jobs"> Job submittion
 
-    ```sh
-    git clone https://github.com/crest-cassia/oacis_docker ~/work/oacis_docker
-    cd /path/to/YOUR_PROJECT_ROOT_DIRECTORY
-    ~/work/oacis_docker/bin/start.sh PROJECT_NAME 3000
-    ```
+- Registering Host
+    1. Remote Host
+        - No particular comment
 
-    You can see that OACIS processes are running in the container like the following lines.
+    1. Local Host
+        - Set fields like User=`oacis`, SSH key=`~/.ssh/id_rsa` and work_dir=`~/oacis/public/Result_development/__work__`.
+            ```sh
+            Name=localhost
+            Hostname=localhost
+            Status=enabled
+            User=oacis
+            Port=22
+            SSH\ key=~/.ssh/id_rsa
+            Work base directory=~/oacis/public/Result_development/__work__
+            Mounted work base directory=
+            Maximum number of jobs=1
+            Polling interval=60
+            MPI procs=1
+            OMP threads=1
+            ```
 
-      ```sh
-      updating schema...
-      Progress ============================================================ 100% (0/0)
-      Progress ============================================================ 100% (0/0)
-      Progress ============================================================ 100% (0/0)
-      bundle exec rails s -d -b 0.0.0.0
-      => Booting Thin
-      => Rails 4.2.0 application starting in production on http://0.0.0.0:3000
-      => Run `rails server -h` for more startup options
-      JobWorker started.
-      AnalyzerWorker started.
-      ServiceWorker started.
-      oacis@86d74429c4fc:~$
-      ```
-  3. You can access OACIS via a web browser
+- Registering Simulator and Analyzer, Creating ParameterSet. Run and Analysis
+    1. Operation via web browser interface
+        - No particular comment
 
-    - Linux users can access OACIS web page at `localhost:3000`.
-    - Mac OS users and Microsoft Windows users can access OACIS web page at `192.168.99.100:3000` instead of `localhost:3000`.
-        - Accentual ip address is shown in `Docker Quickstart Terminal` for Microsoft Windows users.
-        ![docker_tool_ip](https://github.com/crest-cassia/oacis_docker/wiki/images/docker_tool_ip.png)
+    1. Operation via oacis_cli
+        - Run oacis_cli command after logging in the container via `docker exec` command.
+            ```sh
+            docker exec -it oacis bash
+            su - oacis
+            ~/oacis/bin/oacis_cli usage
+            ```
 
-## Tips
+## <a name="install_package"> Install additional packages
 
-- [[Tips]] includes usages of oacis_docker in more detail.
+- It is enable to install additional pakcages.
+    - An example of installation of gnuplot.
+        ```sh
+        docker exec -it oacis bash
+        apt-get update && apt-get install -y gnuplot && apt-get clean
+        ```
