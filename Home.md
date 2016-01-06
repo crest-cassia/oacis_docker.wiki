@@ -5,7 +5,7 @@
 ## Index
 - [Introduction](#introduction)
 - [Ssh key](#ssh_key)
-- [Job submittion](#run_jobs)
+- [Job submission](#run_jobs)
 - [Install additional packages](#install_package)
 
 ## <a name="introduction"> Introduction
@@ -17,6 +17,7 @@
 - OACIS requires a ssh private key. Two ways to put the ssh key on a container are shown in the following.
     1. Copy existing private ssh key to the container
         - Copy the ssh key via `docker cp` command, and then change the file permission after login the container via `docker exec` command.
+
             ```sh
             docker cp ~/.ssh/id_rsa oacis:/home/oacis/.ssh/id_rsa_remote
             docker exec -it oacis bash
@@ -30,9 +31,9 @@
             docker cp oaics:/home/oacis/.ssh/id_rsa.pub .
             #You can find id_rsa.pub
             ```
-        - Resigtragin the id_rsa.pub to a remote host.
+        - Registering the id_rsa.pub to a remote host.
 
-## <a name="run_jobs"> Job submittion
+## <a name="run_jobs"> Job submission
 
 - Registering Host
     1. Remote Host
@@ -40,6 +41,7 @@
 
     1. Local Host
         - Set fields like User=`oacis`, SSH key=`~/.ssh/id_rsa` and work_dir=`~/oacis/public/Result_development/__work__`.
+
             ```sh
             Name=localhost
             Hostname=localhost
@@ -61,6 +63,7 @@
 
     1. Operation via oacis_cli
         - Run oacis_cli command after logging in the container via `docker exec` command.
+
             ```sh
             docker exec -it oacis bash
             su - oacis
@@ -69,8 +72,9 @@
 
 ## <a name="install_package"> Install additional packages
 
-- It is enable to install additional pakcages.
+- It is enable to install additional packages.
     - An example of installation of gnuplot.
+
         ```sh
         docker exec -it oacis bash
         apt-get update && apt-get install -y gnuplot && apt-get clean
