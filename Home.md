@@ -15,15 +15,15 @@
 
 ## <a name="ssh_key"> SSH Key
 
-- OACIS requires a ssh private key. Two ways to put the ssh key on a container are shown in the following.
-    1. Copy existing private ssh key to the container
+- OACIS requires ssh connections. 
+- Two ways to put the ssh key on a container are shown in the following.
+    1. Put existing private ssh key on the container
         - Copy the ssh key via `docker cp` command, and then change the file permission after login the container via `docker exec` command.
 
             ```sh
             docker cp ~/.ssh/id_rsa oacis:/home/oacis/.ssh/id_rsa_remote
-            docker exec -it oacis bash
-            chmod 600 /home/oacis/.ssh/id_rsa_remote
-            chown oacis:oacis /home/oacis/.ssh/id_rsa_remote
+            docker exec oacis bash -c "chmod 600 /home/oacis/.ssh/id_rsa_remote"
+            docker exec oacis bash -c "chown oacis:oacis /home/oacis/.ssh/id_rsa_remote"
             ```
 
     1. Get public ssh key from the container
@@ -32,16 +32,18 @@
             docker cp oaics:/home/oacis/.ssh/id_rsa.pub .
             #You can find id_rsa.pub
             ```
-        - Registering the id_rsa.pub to a remote host.
+        - Register the id_rsa.pub to a remote host.
 
 ## <a name="run_jobs"> Job submission
 
-- Registering Host
+- Host Registration
     1. Remote Host
         - No particular comment
+        - See 
 
     1. Local Host
-        - Set fields like User=`oacis`, SSH key=`~/.ssh/id_rsa` and work_dir=`~/oacis/public/Result_development/__work__`.
+        - `localhost` as a Host is registered when you start a new container.
+        - `localhost` has following fields.
 
             ```sh
             Name=localhost
@@ -50,15 +52,15 @@
             User=oacis
             Port=22
             SSH\ key=~/.ssh/id_rsa
-            Work base directory=~/oacis/public/Result_development/__work__
-            Mounted work base directory=
+            Work base directory=~/oacis/public/Result_development/work/__work__
+            Mounted work base directory=~/oacis/public/Result_development/work/__work__
             Maximum number of jobs=1
-            Polling interval=60
+            Polling interval=5
             MPI procs=1
             OMP threads=1
             ```
 
-- Registering Simulator and Analyzer, Creating ParameterSet. Run and Analysis
+- Simulator and Analyzer Registration, Creating ParameterSet, Run and Analysis
     1. Operation via web browser interface
         - No particular comment
 
@@ -66,30 +68,17 @@
         - Run oacis_cli command after logging in the container via `docker exec` command.
 
             ```sh
-            docker exec -it oacis bash
-            su - oacis
-            ~/oacis/bin/oacis_cli usage
+            docker exec -it -u oacis oacis bash -l
+            cd ~/oacis
+            ./bin/oacis_cli usage
             ```
 
 ## <a name="install_package"> Install additional packages
 
-- It is enable to install additional packages.
-    - An example of installation of gnuplot.
+- Install additional packages.
+    - An example (install gnuplot).
 
         ```sh
         docker exec -it oacis bash
         apt-get update && apt-get install -y gnuplot && apt-get clean
         ```
-
-## <a name="tutorial"> Tutorial
-
-- An example of simulator is easily set up when a new oacis container runs with environment variables
-
-    ```sh
-    docker run --name oacis_tutorial -p 3000:3000 -dt -e OACIS_TUTORIAL=oacis_tutorial_NS oacis/oacis
-    ```
-
-- Access to localhost:3000
-
-    ![docket_tool_ip](https://github.com/crest-cassia/oacis_docker/wiki/images/tutorial_toppage.png)
-    ![docket_tool_ip](https://github.com/crest-cassia/oacis_docker/wiki/images/tutorial_result.png)
