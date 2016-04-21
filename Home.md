@@ -74,8 +74,8 @@
 
 ## <a name="install_package"> Install additional packages
 
-- Install additional packages.
-    - An example (install gnuplot).
+- Install Additional Packages
+    - Example of gnuplot installation
 
         ```sh
         docker exec -it oacis bash
