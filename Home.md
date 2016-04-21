@@ -38,10 +38,10 @@
 - Host Registration
     1. Remote Host
         - No particular comment
-        - See 
 
     1. Local Host
         - `localhost` as a Host is registered when you start a new container.
+        - `localhost` is not localhost as the address of host_machine but an address of virtual machine
         - `localhost` has following fields.
 
             ```sh
