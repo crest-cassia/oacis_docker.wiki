@@ -7,7 +7,6 @@
 - [SSH key](#ssh_key)
 - [Job submission](#run_jobs)
 - [Install additional packages](#install_package)
-- [Tutorial](#tutorial)
 
 ## <a name="introduction"> Introduction
 
